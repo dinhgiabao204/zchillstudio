@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng | Z-Chill Studio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <div id="zchill-header"></div>
+
+    <section class="py-5">
+        <div class="container">
+            <h1 class="h3 text-uppercase mb-5 border-bottom pb-3">Giỏ hàng của bạn</h1>
+
+            <div class="row g-5">
+                <!-- Cart Items List -->
+                <div class="col-lg-8">
+                    <div class="table-responsive">
+                        <table class="table cart-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th scope="col" style="width: 45%;">Sản phẩm</th>
+                                    <th scope="col" class="text-center" style="width: 15%;">Số lượng</th>
+                                    <th scope="col" class="text-end" style="width: 15%;">Giá</th>
+                                    <th scope="col" class="text-end" style="width: 15%;">Tổng cộng</th>
+                                    <th scope="col" style="width: 10%;"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="cart-items-body">
+                                <!-- Cart items loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Summary Panel -->
+                <div class="col-lg-4">
+                    <div class="checkout-panel p-4">
+                        <h4 class="h6 text-uppercase mb-4 border-bottom pb-2">Tóm tắt đơn hàng</h4>
+                        
+                        <div class="d-flex justify-content-between mb-3" style="font-size: 0.85rem;">
+                            <span class="text-muted">Tạm tính:</span>
+                            <span class="fw-semibold" id="cart-subtotal">0đ</span>
+                        </div>
+
+                        <!-- Voucher Code input -->
+                        <div class="mb-4">
+                            <label class="form-label text-uppercase fw-semibold" style="font-size: 0.75rem; letter-spacing: 0.05em;">Mã giảm giá (Voucher)</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control rounded-0 form-control-sm border-dark py-2" id="voucher-input" placeholder="Nhập mã...">
+                                <button class="btn btn-zchill btn-sm rounded-0 px-3" id="btn-apply-voucher">Áp Dụng</button>
+                            </div>
+                            <div id="voucher-status" class="mt-2" style="font-size: 0.75rem;"></div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3 d-none" id="discount-row" style="font-size: 0.85rem;">
+                            <span class="text-muted">Giảm giá (<span id="voucher-display-code">WELCOME10</span>):</span>
+                            <span class="text-danger fw-semibold" id="cart-discount">-0đ</span>
+                        </div>
+
+                        <hr class="my-3" style="border-color: var(--border-color)">
+
+                        <div class="d-flex justify-content-between mb-4 align-items-center">
+                            <span class="text-uppercase fw-bold" style="font-size: 0.85rem;">Tổng tiền:</span>
+                            <span class="fs-5 fw-bold" id="cart-final-total">0đ</span>
+                        </div>
+
+                        <button class="btn btn-zchill w-100 py-3 text-uppercase fw-bold" id="btn-proceed-checkout" style="font-size: 0.85rem; letter-spacing: 0.1em;">Tiến Hành Thanh Toán</button>
+                        <a href="products.html" class="btn btn-zchill-outline w-100 py-3 mt-2 text-uppercase fw-bold" style="font-size: 0.85rem; letter-spacing: 0.1em;">Tiếp Tục Mua Sắm</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="zchill-footer"></div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        let cartItems = [];
+        let subtotal = 0;
+        let discount = 0;
+        let voucherCode = '';
+        let promotion = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadCartData();
+
+            // Apply voucher code
+            document.getElementById('btn-apply-voucher').addEventListener('click', applyVoucherHandler);
+
+            // Proceed to checkout
+            document.getElementById('btn-proceed-checkout').addEventListener('click', proceedToCheckoutHandler);
+
+            // Auto apply voucher from lucky spin
+            const pendingVoucher = localStorage.getItem('zchill_pending_voucher');
+            if (pendingVoucher) {
+                const voucherInput = document.getElementById('voucher-input');
+                if (voucherInput) {
+                    voucherInput.value = pendingVoucher;
+                    localStorage.removeItem('zchill_pending_voucher');
+                    setTimeout(() => {
+                        applyVoucherHandler();
+                    }, 400);
+                }
+            }
+        });
+
+        async function loadCartData() {
+            const user = await checkAuthStatus();
+            const body = document.getElementById('cart-items-body');
+            body.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center py-5">
+                        <div class="spinner-border text-dark" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </td>
+                </tr>
+            `;
+
+            if (user) {
+                // Fetch from DB
+                const res = await apiRequest('cart.php?action=get');
+                if (res.status === 'success' && res.cart) {
+                    cartItems = res.cart;
+                }
+            } else {
+                // Fetch from LocalStorage
+                cartItems = JSON.parse(localStorage.getItem('zchill_cart') || '[]');
+            }
+
+            renderCartItems();
+        }
+
+        function renderCartItems() {
+            const body = document.getElementById('cart-items-body');
+            body.innerHTML = '';
+
+            if (cartItems.length === 0) {
+                body.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="bi bi-bag-x display-3"></i>
+                            <p class="mt-3">Giỏ hàng của bạn đang trống.</p>
+                            <a href="products.html" class="btn btn-zchill-outline mt-3 btn-sm">Mua sắm ngay</a>
+                        </td>
+                    </tr>
+                `;
+                updateSummary();
+                return;
+            }
+
+            subtotal = 0;
+
+            cartItems.forEach(item => {
+                const itemPrice = item.sale_price !== null && item.sale_price < item.price ? item.sale_price : item.price;
+                const totalItemPrice = itemPrice * item.quantity;
+                subtotal += totalItemPrice;
+
+                const image = item.primary_image || '../assets/images/products/cargo-black-1.jpg';
+                const cartId = item.id || null; // Null if guest
+
+                body.innerHTML += `
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="${image}" alt="${item.name}" class="object-fit-cover border" style="width: 70px; height: 93px;">
+                                <div>
+                                    <h6 class="cart-item-name mb-1"><a href="product-detail.php?slug=${item.slug}">${item.name}</a></h6>
+                                    <span class="text-muted d-block" style="font-size: 0.75rem;">Size: ${item.size} | Màu: ${item.color}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <div class="cart-quantity-selector mx-auto">
+                                <button class="cart-quantity-btn" onclick="updateQty('${item.product_id}', '${item.size}', '${item.color}', ${item.quantity - 1}, ${cartId})">-</button>
+                                <input type="number" class="cart-quantity-input" value="${item.quantity}" readonly>
+                                <button class="cart-quantity-btn" onclick="updateQty('${item.product_id}', '${item.size}', '${item.color}', ${item.quantity + 1}, ${cartId})">+</button>
+                            </div>
+                        </td>
+                        <td class="text-end fw-semibold" style="font-size: 0.85rem;">${formatCurrency(itemPrice)}</td>
+                        <td class="text-end fw-bold" style="font-size: 0.85rem;">${formatCurrency(totalItemPrice)}</td>
+                        <td class="text-center">
+                            <button class="btn p-0 text-muted" onclick="removeItem('${item.product_id}', '${item.size}', '${item.color}', ${cartId})"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            updateSummary();
+        }
+
+        async function updateQty(productId, size, color, newQty, cartId) {
+            if (newQty <= 0) return;
+            const user = await checkAuthStatus();
+
+            if (user && cartId) {
+                // Update in database
+                const res = await apiRequest('cart.php?action=update', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        cart_id: cartId,
+                        quantity: newQty
+                    })
+                });
+
+                if (res.status === 'success') {
+                    await loadCartData();
+                } else {
+                    showToast("Cập nhật số lượng thất bại.", "error");
+                }
+            } else {
+                // Update in local storage
+                const idx = cartItems.findIndex(item => item.product_id == productId && item.size === size && item.color === color);
+                if (idx !== -1) {
+                    cartItems[idx].quantity = newQty;
+                    localStorage.setItem('zchill_cart', JSON.stringify(cartItems));
+                    renderCartItems();
+
+                    // Update badge
+                    const count = cartItems.reduce((total, item) => total + parseInt(item.quantity), 0);
+                    updateCartBadge(count);
+                }
+            }
+        }
+
+        async function removeItem(productId, size, color, cartId) {
+            const user = await checkAuthStatus();
+
+            if (user && cartId) {
+                // Remove from database
+                const res = await apiRequest(`cart.php?action=remove&cart_id=${cartId}`);
+                if (res.status === 'success') {
+                    showToast("Đã xóa sản phẩm khỏi giỏ hàng.");
+                    await loadCartData();
+                } else {
+                    showToast("Xóa sản phẩm thất bại.", "error");
+                }
+            } else {
+                // Remove from local storage
+                cartItems = cartItems.filter(item => !(item.product_id == productId && item.size === size && item.color === color));
+                localStorage.setItem('zchill_cart', JSON.stringify(cartItems));
+                showToast("Đã xóa sản phẩm khỏi giỏ hàng.");
+                renderCartItems();
+
+                // Update badge
+                const count = cartItems.reduce((total, item) => total + parseInt(item.quantity), 0);
+                updateCartBadge(count);
+            }
+        }
+
+        function updateSummary() {
+            // Apply promotions values if exist
+            discount = 0;
+            if (promotion) {
+                if (subtotal < parseFloat(promotion.min_order_value)) {
+                    document.getElementById('voucher-status').className = 'mt-2 text-danger';
+                    document.getElementById('voucher-status').textContent = `Mã giảm giá yêu cầu đơn tối thiểu ${formatCurrency(promotion.min_order_value)}`;
+                    document.getElementById('discount-row').classList.add('d-none');
+                    promotion = null;
+                } else {
+                    if (promotion.discount_type === 'percentage') {
+                        discount = (subtotal * parseFloat(promotion.discount_value)) / 100;
+                    } else {
+                        discount = parseFloat(promotion.discount_value);
+                    }
+                    // Enforce maximum cap of 50,000 VND
+                    if (discount > 50000) {
+                        discount = 50000;
+                        document.getElementById('voucher-status').className = 'mt-2 text-success';
+                        document.getElementById('voucher-status').textContent = 'Áp dụng mã giảm giá thành công (Giảm tối đa 50.000đ)!';
+                    }
+                    document.getElementById('voucher-display-code').textContent = promotion.code;
+                    document.getElementById('cart-discount').textContent = `-${formatCurrency(discount)}`;
+                    document.getElementById('discount-row').classList.remove('d-none');
+                }
+            } else {
+                document.getElementById('discount-row').classList.add('d-none');
+            }
+
+            const finalTotal = subtotal - discount;
+
+            document.getElementById('cart-subtotal').textContent = formatCurrency(subtotal);
+            document.getElementById('cart-final-total').textContent = formatCurrency(finalTotal < 0 ? 0 : finalTotal);
+        }
+
+        async function applyVoucherHandler() {
+            const input = document.getElementById('voucher-input').value.trim();
+            const status = document.getElementById('voucher-status');
+
+            if (cartItems.length === 0) {
+                showToast("Giỏ hàng của bạn đang trống.", "error");
+                return;
+            }
+
+            if (input === '') {
+                status.className = 'mt-2 text-danger';
+                status.textContent = 'Vui lòng nhập mã giảm giá.';
+                return;
+            }
+
+            status.className = 'mt-2 text-muted';
+            status.textContent = 'Đang kiểm tra...';
+
+            const res = await apiRequest(`promotions.php?action=check&code=${input}`);
+            if (res.status === 'success' && res.promotion) {
+                promotion = res.promotion;
+                voucherCode = promotion.code;
+                status.className = 'mt-2 text-success';
+                status.textContent = 'Áp dụng mã giảm giá thành công!';
+                updateSummary();
+            } else {
+                promotion = null;
+                voucherCode = '';
+                status.className = 'mt-2 text-danger';
+                status.textContent = res.message || 'Mã giảm giá không hợp lệ.';
+                updateSummary();
+            }
+        }
+
+        async function proceedToCheckoutHandler() {
+            if (cartItems.length === 0) {
+                showToast("Giỏ hàng của bạn đang trống.", "error");
+                return;
+            }
+
+            const user = await checkAuthStatus();
+            if (!user) {
+                showToast("Vui lòng đăng nhập trước khi tiến hành thanh toán.", "error");
+                setTimeout(() => {
+                    window.location.href = 'login.html?redirect=cart.html';
+                }, 1000);
+                return;
+            }
+
+            // Save order summary to sessionStorage
+            const checkoutData = {
+                items: cartItems.map(item => ({
+                    product_id: item.product_id,
+                    name: item.name,
+                    price: item.sale_price !== null && item.sale_price < item.price ? item.sale_price : item.price,
+                    quantity: item.quantity,
+                    size: item.size,
+                    color: item.color,
+                    primary_image: item.primary_image
+                })),
+                subtotal: subtotal,
+                discount: discount,
+                voucher_code: voucherCode,
+                final_amount: subtotal - discount < 0 ? 0 : subtotal - discount
+            };
+
+            sessionStorage.setItem('zchill_checkout', JSON.stringify(checkoutData));
+            window.location.href = 'checkout.html';
+        }
+    </script>
+</body>
+</html>

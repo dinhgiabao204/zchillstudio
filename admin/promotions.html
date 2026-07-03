@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Khuyến mãi | Z-Chill Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <div id="admin-layout"></div>
+
+    <!-- Promotion Modal -->
+    <div class="modal fade" id="promoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-0 border-dark">
+                <form id="promo-form">
+                    <div class="modal-header border-bottom border-dark">
+                        <h5 class="modal-title text-uppercase fw-bold" style="font-size: 0.9rem;" id="promo-modal-title">Thêm mã khuyến mãi mới</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="promo-id" value="">
+                        
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="promo-code" class="form-label text-muted" style="font-size: 0.8rem;">Mã giảm giá *</label>
+                                <input type="text" class="form-control" id="promo-code" required placeholder="WELCOME10">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="promo-type" class="form-label text-muted" style="font-size: 0.8rem;">Loại giảm giá *</label>
+                                <select class="form-select" id="promo-type" required>
+                                    <option value="percentage">Phần trăm (%)</option>
+                                    <option value="fixed">Số tiền cố định (VND)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="promo-val" class="form-label text-muted" style="font-size: 0.8rem;">Giá trị giảm *</label>
+                                <input type="number" class="form-control" id="promo-val" required min="1" placeholder="10 hoặc 50000">
+                            </div>
+                            <div class="col-md-12">
+                                <label for="promo-minval" class="form-label text-muted" style="font-size: 0.8rem;">Đơn tối thiểu áp dụng (VND)</label>
+                                <input type="number" class="form-control" id="promo-minval" min="0" value="0">
+                            </div>
+                            <div class="col-md-12">
+                                <label for="promo-enddate" class="form-label text-muted" style="font-size: 0.8rem;">Ngày hết hạn *</label>
+                                <input type="datetime-local" class="form-control" id="promo-enddate" required>
+                            </div>
+                            <div class="col-12 mt-3">
+                                <div class="form-check">
+                                    <input class="form-check-input border-dark" type="checkbox" id="promo-isactive" checked>
+                                    <label class="form-check-label fw-semibold" for="promo-isactive" style="font-size: 0.8rem; cursor: pointer;">Mã đang hoạt động (Active)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-zchill-outline btn-sm" data-bs-dismiss="modal">Đóng</button>
+                        <button type="submit" class="btn btn-zchill btn-sm">Lưu Mã</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    <script>
+        let promoModalObj = null;
+
+        async function initPage(admin) {
+            promoModalObj = new bootstrap.Modal(document.getElementById('promoModal'));
+            const mainContent = document.getElementById('admin-main-content');
+
+            mainContent.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="h3 text-uppercase m-0 fw-bold">Quản lý Mã Khuyến mãi</h1>
+                    <button class="btn btn-zchill btn-sm" onclick="openAddPromoModal()"><i class="bi bi-plus-circle me-2"></i>Thêm mã mới</button>
+                </div>
+
+                <div class="border p-4 bg-white shadow-sm">
+                    <div class="table-responsive">
+                        <table class="table align-middle text-center" style="font-size: 0.85rem;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" class="py-3">Mã giảm giá</th>
+                                    <th scope="col">Loại giảm</th>
+                                    <th scope="col">Giá trị giảm</th>
+                                    <th scope="col">Đơn tối thiểu</th>
+                                    <th scope="col">Hạn sử dụng</th>
+                                    <th scope="col">Trạng thái</th>
+                                    <th scope="col">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="promo-table-body">
+                                <tr>
+                                    <td colspan="7" class="text-center py-5">Đang tải danh sách khuyến mãi...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('promo-form').addEventListener('submit', savePromoHandler);
+
+            loadPromotions();
+        }
+
+        async function loadPromotions() {
+            const res = await adminRequest(`${PROMOTIONS_API}?action=list`);
+            const tbody = document.getElementById('promo-table-body');
+            tbody.innerHTML = '';
+
+            if (res.status === 'success' && res.promotions) {
+                if (res.promotions.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">Chưa có mã giảm giá nào.</td></tr>';
+                    return;
+                }
+
+                res.promotions.forEach(promo => {
+                    const typeFormatted = promo.discount_type === 'percentage' ? 'Phần trăm' : 'Cố định';
+                    const valFormatted = promo.discount_type === 'percentage' ? `${parseInt(promo.discount_value)}%` : formatCurrency(promo.discount_value);
+                    const minFormatted = formatCurrency(promo.min_order_value);
+                    
+                    // Date formatting to YYYY-MM-DD HH:MM
+                    const date = new Date(promo.end_date);
+                    const formattedDate = date.toLocaleString('vi-VN');
+
+                    const isExpired = date < new Date();
+                    const statusText = promo.is_active == 1 && !isExpired 
+                        ? '<span class="badge bg-success">Hoạt động</span>' 
+                        : (isExpired ? '<span class="badge bg-danger">Hết hạn</span>' : '<span class="badge bg-secondary">Tắt</span>');
+
+                    // Prepare date string for form inputs (YYYY-MM-DDTHH:MM)
+                    const isoDateStr = date.toISOString().slice(0, 16);
+
+                    tbody.innerHTML += `
+                        <tr>
+                            <td class="font-monospace fw-bold py-3 text-uppercase">${promo.code}</td>
+                            <td>${typeFormatted}</td>
+                            <td class="fw-bold">${valFormatted}</td>
+                            <td>${minFormatted}</td>
+                            <td>${formattedDate}</td>
+                            <td>${statusText}</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary py-1 px-3 me-2" onclick="editPromo(${promo.id}, '${promo.code}', '${promo.discount_type}', ${promo.discount_value}, ${promo.min_order_value}, '${isoDateStr}', ${promo.is_active})"><i class="bi bi-pencil-square"></i> Sửa</button>
+                                <button class="btn btn-sm btn-outline-danger py-1 px-3" onclick="deletePromo(${promo.id})"><i class="bi bi-trash"></i> Xóa</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-danger">Lỗi tải danh sách khuyến mãi.</td></tr>';
+            }
+        }
+
+        function openAddPromoModal() {
+            document.getElementById('promo-form').reset();
+            document.getElementById('promo-id').value = '';
+            document.getElementById('promo-modal-title').textContent = 'Thêm mã khuyến mãi mới';
+            promoModalObj.show();
+        }
+
+        function editPromo(id, code, type, value, minVal, endDate, isActive) {
+            document.getElementById('promo-modal-title').textContent = `Sửa mã: ${code}`;
+            document.getElementById('promo-id').value = id;
+            document.getElementById('promo-code').value = code;
+            document.getElementById('promo-type').value = type;
+            document.getElementById('promo-val').value = value;
+            document.getElementById('promo-minval').value = minVal;
+            document.getElementById('promo-enddate').value = endDate;
+            document.getElementById('promo-isactive').checked = isActive == 1;
+            promoModalObj.show();
+        }
+
+        async function savePromoHandler(e) {
+            e.preventDefault();
+
+            const id = document.getElementById('promo-id').value;
+            const code = document.getElementById('promo-code').value.trim().toUpperCase();
+            const discount_type = document.getElementById('promo-type').value;
+            const discount_value = parseFloat(document.getElementById('promo-val').value);
+            const min_order_value = parseFloat(document.getElementById('promo-minval').value || 0);
+            const end_date = document.getElementById('promo-enddate').value;
+            const is_active = document.getElementById('promo-isactive').checked ? 1 : 0;
+
+            const action = id ? 'update' : 'create';
+
+            const res = await adminRequest(`${PROMOTIONS_API}?action=${action}`, {
+                method: 'POST',
+                body: JSON.stringify({ id, code, discount_type, discount_value, min_order_value, end_date, is_active })
+            });
+
+            if (res.status === 'success') {
+                alert(res.message || "Lưu mã khuyến mãi thành công!");
+                promoModalObj.hide();
+                loadPromotions();
+            } else {
+                alert(res.message || "Lưu mã khuyến mãi thất bại.");
+            }
+        }
+
+        async function deletePromo(id) {
+            if (!confirm("Bạn có chắc chắn muốn xóa mã khuyến mãi này?")) return;
+
+            const res = await adminRequest(`${PROMOTIONS_API}?action=delete`, {
+                method: 'POST',
+                body: JSON.stringify({ id })
+            });
+
+            if (res.status === 'success') {
+                alert("Đã xóa mã khuyến mãi thành công.");
+                loadPromotions();
+            } else {
+                alert(res.message || "Xóa mã khuyến mãi thất bại.");
+            }
+        }
+    </script>
+</body>
+</html>

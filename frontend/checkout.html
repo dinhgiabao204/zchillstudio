@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh toán | Z-Chill Studio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div id="zchill-header"></div>
+
+    <section class="py-5">
+      <div class="container">
+        <h1 class="h3 text-uppercase mb-5 border-bottom pb-3">
+          Thanh toán đơn hàng
+        </h1>
+
+        <div class="row g-5" id="checkout-main-content">
+          <!-- Delivery Info Form -->
+          <div class="col-lg-7">
+            <h4 class="h5 mb-4 text-uppercase border-bottom pb-2">
+              Thông tin giao hàng
+            </h4>
+
+            <form id="checkout-form">
+              <div class="row g-3">
+                <div class="col-12">
+                  <label
+                    for="checkout-name"
+                    class="form-label text-muted"
+                    style="font-size: 0.8rem"
+                    >Họ và tên *</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="checkout-name"
+                    required
+                    placeholder="Nguyễn Văn A"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label
+                    for="checkout-email"
+                    class="form-label text-muted"
+                    style="font-size: 0.8rem"
+                    >Email *</label
+                  >
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="checkout-email"
+                    required
+                    placeholder="a@gmail.com"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label
+                    for="checkout-phone"
+                    class="form-label text-muted"
+                    style="font-size: 0.8rem"
+                    >Số điện thoại *</label
+                  >
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="checkout-phone"
+                    required
+                    placeholder="0909xxxxxx"
+                  />
+                </div>
+                <!-- Tỉnh / Thành phố -->
+                <div class="col-md-6">
+                  <label for="checkout-province" class="form-label text-muted" style="font-size: 0.8rem">Tỉnh / Thành phố *</label>
+                  <select class="form-select" id="checkout-province" required>
+                    <option value="" disabled selected>Chọn Tỉnh/Thành phố...</option>
+                    <option value="Hồ Chí Minh">Hồ Chí Minh</option>
+                    <option value="Hà Nội">Hà Nội</option>
+                    <option value="Đà Nẵng">Đà Nẵng</option>
+                    <option value="Bình Dương">Bình Dương</option>
+                    <option value="Đồng Nai">Đồng Nai</option>
+                    <option value="Khác">Tỉnh / Thành phố khác...</option>
+                  </select>
+                  <input type="text" class="form-control mt-2 d-none" id="checkout-province-custom" placeholder="Nhập Tỉnh / Thành phố...">
+                </div>
+
+                <!-- Quận / Huyện -->
+                <div class="col-md-6">
+                  <label for="checkout-district" class="form-label text-muted" style="font-size: 0.8rem">Quận / Huyện *</label>
+                  <select class="form-select" id="checkout-district" required disabled>
+                    <option value="" disabled selected>Chọn Quận/Huyện...</option>
+                  </select>
+                  <input type="text" class="form-control mt-2 d-none" id="checkout-district-custom" placeholder="Nhập Quận / Huyện...">
+                </div>
+
+                <!-- Phường / Xã -->
+                <div class="col-md-6">
+                  <label for="checkout-ward" class="form-label text-muted" style="font-size: 0.8rem">Phường / Xã *</label>
+                  <select class="form-select" id="checkout-ward" required disabled>
+                    <option value="" disabled selected>Chọn Phường/Xã...</option>
+                  </select>
+                  <input type="text" class="form-control mt-2 d-none" id="checkout-ward-custom" placeholder="Nhập Phường / Xã...">
+                </div>
+
+                <!-- Địa chỉ chi tiết -->
+                <div class="col-md-6">
+                  <label for="checkout-detail-address" class="form-label text-muted" style="font-size: 0.8rem">Địa chỉ chi tiết (Số nhà, tên đường...) *</label>
+                  <input type="text" class="form-control" id="checkout-detail-address" required placeholder="Ví dụ: 27 Đường Vĩnh Lộc">
+                </div>
+              </div>
+
+              <h4 class="h5 mt-5 mb-4 text-uppercase border-bottom pb-2">
+                Phương thức thanh toán
+              </h4>
+              <div class="mb-3">
+                <div class="form-check p-3 border mb-2" style="cursor: pointer">
+                  <input
+                    class="form-check-input ms-0 me-2 border-dark"
+                    type="radio"
+                    name="payment_method"
+                    id="pay-cod"
+                    value="COD"
+                    checked
+                  />
+                  <label
+                    class="form-check-label fw-semibold text-uppercase"
+                    for="pay-cod"
+                    style="font-size: 0.8rem; cursor: pointer"
+                  >
+                    Thanh toán khi nhận hàng (COD)
+                  </label>
+                  <div
+                    class="text-muted mt-1"
+                    style="font-size: 0.75rem; padding-left: 28px"
+                  >
+                    Thanh toán bằng tiền mặt khi shipper giao hàng tận nơi.
+                  </div>
+                </div>
+                <div class="form-check p-3 border mb-2" style="cursor: pointer">
+                  <input
+                    class="form-check-input ms-0 me-2 border-dark"
+                    type="radio"
+                    name="payment_method"
+                    id="pay-bank"
+                    value="bank_transfer"
+                  />
+                  <label
+                    class="form-check-label fw-semibold text-uppercase"
+                    for="pay-bank"
+                    style="font-size: 0.8rem; cursor: pointer"
+                  >
+                    Chuyển khoản ngân hàng (Bank Transfer)
+                  </label>
+                  <div
+                    class="text-muted mt-1"
+                    style="font-size: 0.75rem; padding-left: 28px"
+                  >
+                    Chuyển tiền nhanh qua QR ngân hàng hoặc thông tin tài khoản.
+                  </div>
+                </div>
+                <div class="form-check p-3 border" style="cursor: pointer">
+                  <input
+                    class="form-check-input ms-0 me-2 border-dark"
+                    type="radio"
+                    name="payment_method"
+                    id="pay-momo"
+                    value="momo"
+                  />
+                  <label
+                    class="form-check-label fw-semibold text-uppercase"
+                    for="pay-momo"
+                    style="font-size: 0.8rem; cursor: pointer"
+                  >
+                    Ví điện tử MoMo
+                  </label>
+                  <div
+                    class="text-muted mt-1"
+                    style="font-size: 0.75rem; padding-left: 28px"
+                  >
+                    Thanh toán nhanh chóng qua QR chuyển ví điện tử MoMo.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bank Transfer details wrapper -->
+              <div class="p-3 border bg-light d-none" id="bank-details-box">
+                <p class="mb-0 text-muted" style="font-size: 0.78rem; line-height: 1.6;">
+                  <i class="bi bi-info-circle-fill me-2 text-danger"></i>
+                  Bạn đã chọn thanh toán chuyển khoản. Sau khi ấn <strong>Đặt Hàng Ngay</strong>, hệ thống sẽ tạo đơn hàng và hiển thị mã QR VietQR cùng thông tin tài khoản ngân hàng chi tiết để bạn tiến hành thanh toán chuyển khoản.
+                </p>
+              </div>
+
+              <!-- MoMo details wrapper -->
+              <div class="p-3 border bg-light d-none" id="momo-details-box">
+                <p class="mb-0 text-muted" style="font-size: 0.78rem; line-height: 1.6;">
+                  <i class="bi bi-info-circle-fill me-2 text-danger"></i>
+                  Bạn đã chọn thanh toán qua ví MoMo. Sau khi ấn <strong>Đặt Hàng Ngay</strong>, hệ thống sẽ tạo đơn hàng và hiển thị mã QR MoMo cùng thông tin tài khoản chuyển tiền chi tiết để bạn tiến hành thanh toán.
+                </p>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-zchill w-100 py-3 mt-4 text-uppercase fw-bold"
+                id="btn-place-order"
+                style="font-size: 0.85rem; letter-spacing: 0.1em"
+              >
+                Đặt Hàng Ngay
+              </button>
+            </form>
+          </div>
+
+          <!-- Order Summary Sidebar -->
+          <div class="col-lg-5">
+            <div class="checkout-panel p-4 bg-light border">
+              <h4 class="h6 text-uppercase mb-4 border-bottom pb-2">
+                Đơn hàng của bạn
+              </h4>
+
+              <div
+                class="d-flex flex-column gap-3 mb-4"
+                id="checkout-items-list"
+                style="max-height: 300px; overflow-y: auto"
+              >
+                <!-- Items loaded dynamically -->
+              </div>
+
+              <hr class="my-3" style="border-color: var(--border-color)" />
+
+              <div
+                class="d-flex justify-content-between mb-2"
+                style="font-size: 0.8rem"
+              >
+                <span class="text-muted">Tạm tính:</span>
+                <span class="fw-semibold" id="checkout-subtotal">0đ</span>
+              </div>
+              <div
+                class="d-flex justify-content-between mb-2 text-danger d-none"
+                id="checkout-discount-row"
+                style="font-size: 0.8rem"
+              >
+                <span class="text-muted text-danger"
+                  >Giảm giá (<span id="checkout-voucher-code"></span>):</span
+                >
+                <span class="fw-semibold" id="checkout-discount">-0đ</span>
+              </div>
+              <div
+                class="d-flex justify-content-between mb-3"
+                style="font-size: 0.8rem"
+              >
+                <span class="text-muted">Phí vận chuyển:</span>
+                <span class="text-success fw-semibold"
+                  >Miễn phí (Freeship)</span
+                >
+              </div>
+
+              <hr class="my-3" style="border-color: var(--border-color)" />
+
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-uppercase fw-bold" style="font-size: 0.85rem"
+                  >Tổng số tiền:</span
+                >
+                <span class="fs-4 fw-bold text-dark" id="checkout-final-total"
+                  >0đ</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Success Screen (Hidden by default) -->
+        <div class="text-center py-5 d-none" id="order-success-screen">
+          <i class="bi bi-check-circle text-success display-1"></i>
+          <h2 class="h3 mt-4 text-uppercase">Đặt hàng thành công!</h2>
+          <p
+            class="text-muted mt-2"
+            style="max-width: 500px; margin: 0 auto; font-size: 0.85rem"
+          >
+            Cảm ơn bạn đã mua sắm tại Z-Chill Studio. Mã đơn hàng của bạn là
+            <strong
+              class="text-dark font-monospace"
+              id="success-order-code"
+            ></strong
+            >. Chúng tôi sẽ liên hệ để xác nhận đơn hàng trong thời gian sớm
+            nhất.
+          </p>
+
+          <!-- VietQR Payment Box -->
+          <div
+            class="mt-4 p-4 border bg-light d-none"
+            id="success-bank-transfer-box"
+            style="max-width: 480px; margin: 2rem auto 0 auto"
+          >
+            <h5 class="h6 text-uppercase fw-bold text-dark mb-3">
+              <i class="bi bi-qr-code-scan me-2 text-danger"></i>Quét mã VietQR
+              để thanh toán
+            </h5>
+            <img
+              id="vietqr-image"
+              src=""
+              alt="VietQR Payment"
+              class="img-fluid border bg-white p-2 mb-3"
+              style="max-height: 250px"
+            />
+            <p class="mb-1 text-muted text-start" style="font-size: 0.78rem">
+              <i class="bi bi-bank me-2"></i>Ngân hàng:
+              <strong class="text-dark">MB Bank</strong>
+            </p>
+            <p class="mb-1 text-muted text-start" style="font-size: 0.78rem">
+              <i class="bi bi-credit-card me-2"></i>Số tài khoản:
+              <strong class="text-dark">4888888882004</strong>
+            </p>
+            <p class="mb-1 text-muted text-start" style="font-size: 0.78rem">
+              <i class="bi bi-person me-2"></i>Chủ tài khoản:
+              <strong class="text-dark">DINH GIA BAO</strong>
+            </p>
+            <p class="mb-1 text-muted text-start" style="font-size: 0.78rem">
+              <i class="bi bi-chat-left-text me-2"></i>Nội dung CK:
+              <strong class="text-danger font-monospace" id="success-vietqr-code"></strong>
+            </p>
+            <p
+              class="mb-0 text-danger text-start fw-bold"
+              style="font-size: 0.8rem"
+            >
+              <i class="bi bi-currency-dollar me-2"></i>Số tiền:
+              <span id="vietqr-amount">0đ</span>
+            </p>
+          </div>
+
+          <!-- MoMo Payment Box -->
+          <div
+            class="mt-4 p-4 border bg-light d-none"
+            id="success-momo-box"
+            style="max-width: 480px; margin: 2rem auto 0 auto"
+          >
+            <h5 class="h6 text-uppercase fw-bold text-dark mb-3">
+              <i class="bi bi-qr-code-scan me-2 text-danger"></i>Quét mã MoMo để thanh toán
+            </h5>
+            <div class="position-relative d-inline-block mx-auto mb-3" style="width: 250px; height: 250px;">
+              <img
+                id="momo-qr-image"
+                src=""
+                alt="MoMo Payment QR"
+                class="img-fluid border bg-white p-2 w-100 h-100 object-fit-contain"
+              />
+              <div
+                class="position-absolute top-50 start-50 translate-middle bg-white"
+                style="width: 46px; height: 46px; border-radius: 10px; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 2px;"
+              >
+                <img
+                  src="https://haitrieu.com/wp-content/uploads/2022/10/Logo-MoMo-Transparent.png"
+                  alt="MoMo"
+                  style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;"
+                />
+              </div>
+            </div>
+            <p class="mb-1 text-muted text-start" style="font-size: 0.78rem">
+              <i class="bi bi-wallet2 me-2"></i>Ví điện tử:
+              <strong class="text-dark">MoMo</strong>
+            </p>
+            <p class="mb-1 text-muted text-start" style="font-size: 0.78rem">
+              <i class="bi bi-credit-card me-2"></i>Số điện thoại MoMo:
+              <strong class="text-dark">0909699257</strong>
+            </p>
+            <p class="mb-1 text-muted text-start" style="font-size: 0.78rem">
+              <i class="bi bi-person me-2"></i>Chủ tài khoản:
+              <strong class="text-dark">DINH GIA BAO</strong>
+            </p>
+            <p class="mb-1 text-muted text-start" style="font-size: 0.78rem">
+              <i class="bi bi-chat-left-text me-2"></i>Nội dung CK:
+              <strong class="text-danger font-monospace" id="success-momo-desc"></strong>
+            </p>
+            <p
+              class="mb-0 text-danger text-start fw-bold"
+              style="font-size: 0.8rem"
+            >
+              <i class="bi bi-currency-dollar me-2"></i>Số tiền:
+              <span id="momo-amount">0đ</span>
+            </p>
+          </div>
+
+          <div class="d-flex gap-3 justify-content-center mt-5">
+            <a href="profile.html" class="btn btn-zchill btn-sm"
+              >Xem Lịch Sử Đơn Hàng</a
+            >
+            <a href="products.html" class="btn btn-zchill-outline btn-sm"
+              >Tiếp Tục Mua Sắm</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="zchill-footer"></div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+      let checkoutData = null;
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        // Read checkout data from session storage
+        checkoutData = JSON.parse(sessionStorage.getItem("zchill_checkout"));
+        if (
+          !checkoutData ||
+          !checkoutData.items ||
+          checkoutData.items.length === 0
+        ) {
+          showToast("Giỏ hàng của bạn đang trống.", "error");
+          setTimeout(() => (window.location.href = "cart.html"), 1000);
+          return;
+        }
+
+        // Verify customer is logged in, and fill user profile info
+        const user = await checkAuthStatus();
+        if (!user) {
+          showToast("Vui lòng đăng nhập để thanh toán.", "error");
+          setTimeout(() => (window.location.href = "login.html"), 1000);
+          return;
+        }
+
+        const provinceSel = document.getElementById("checkout-province");
+        const provinceCust = document.getElementById("checkout-province-custom");
+        const districtSel = document.getElementById("checkout-district");
+        const districtCust = document.getElementById("checkout-district-custom");
+        const wardSel = document.getElementById("checkout-ward");
+        const wardCust = document.getElementById("checkout-ward-custom");
+
+        let locationData = [];
+
+        // Helper to normalize names for relaxed matching
+        function cleanName(str) {
+          if (!str) return "";
+          return str.replace(/^(Tỉnh|Thành phố|Thành phố thuộc tỉnh|Huyện|Quận|Thị xã|Xã|Phường|Thị trấn)\s+/i, "")
+                    .replace(/^(tp\.|tp|t\.)\s+/i, "")
+                    .trim()
+                    .toLowerCase();
+        }
+
+        // Populate provinces dropdown
+        function populateProvinces() {
+          provinceSel.innerHTML = '<option value="" disabled selected>Chọn Tỉnh/Thành phố...</option>';
+          locationData.forEach(prov => {
+            provinceSel.innerHTML += `<option value="${prov.name}">${prov.name}</option>`;
+          });
+          provinceSel.innerHTML += '<option value="Khác">Tỉnh / Thành phố khác...</option>';
+        }
+
+        // Fill parsed address
+        function prefillAddress(userObj) {
+          const addressVal = userObj.address || "";
+          if (addressVal) {
+            const parts = addressVal.split(",").map(p => p.trim());
+            if (parts.length >= 4) {
+              const parsedProvince = parts[parts.length - 1];
+              const parsedDistrict = parts[parts.length - 2];
+              const parsedWard = parts[parts.length - 3];
+              const parsedDetail = parts.slice(0, parts.length - 3).join(", ");
+              
+              const targetProvClean = cleanName(parsedProvince);
+              const targetDistClean = cleanName(parsedDistrict);
+              const targetWardClean = cleanName(parsedWard);
+
+              const provObj = locationData.find(p => cleanName(p.name).includes(targetProvClean) || targetProvClean.includes(cleanName(p.name)));
+              if (provObj) {
+                provinceSel.value = provObj.name;
+                provinceSel.dispatchEvent(new Event("change"));
+                
+                const distObj = provObj.districts.find(d => cleanName(d.name).includes(targetDistClean) || targetDistClean.includes(cleanName(d.name)));
+                if (distObj) {
+                  districtSel.value = distObj.name;
+                  districtSel.dispatchEvent(new Event("change"));
+                  
+                  const wardObj = distObj.wards.find(w => cleanName(w.name).includes(targetWardClean) || targetWardClean.includes(cleanName(w.name)));
+                  if (wardObj) {
+                    wardSel.value = wardObj.name;
+                    wardSel.dispatchEvent(new Event("change"));
+                  } else {
+                    wardSel.value = "Khác";
+                    wardSel.dispatchEvent(new Event("change"));
+                    wardCust.value = parsedWard;
+                  }
+                } else {
+                  districtSel.value = "Khác";
+                  districtSel.dispatchEvent(new Event("change"));
+                  districtCust.value = parsedDistrict;
+                  wardCust.value = parsedWard;
+                }
+              } else {
+                provinceSel.value = "Khác";
+                provinceSel.dispatchEvent(new Event("change"));
+                provinceCust.value = parsedProvince;
+                districtCust.value = parsedDistrict;
+                wardCust.value = parsedWard;
+              }
+              document.getElementById("checkout-detail-address").value = parsedDetail;
+            } else {
+              document.getElementById("checkout-detail-address").value = addressVal;
+            }
+          }
+        }
+
+        // Fetch location data from CDN with a robust local fallback
+        async function loadLocationData(userObj) {
+          provinceSel.innerHTML = '<option value="" disabled selected>Đang tải danh sách địa chỉ...</option>';
+          try {
+            const res = await fetch("https://provinces.open-api.vn/api/?depth=3");
+            locationData = await res.json();
+          } catch (err) {
+            console.error("Failed to load address database from Open API, loading fallback data...", err);
+            // Fallback list of major cities
+            locationData = [
+              {
+                "code": 79,
+                "name": "Thành phố Hồ Chí Minh",
+                "districts": [
+                  {
+                    "code": 760,
+                    "name": "Quận 1",
+                    "wards": [{"code": 26734, "name": "Phường Bến Nghé"}, {"code": 26737, "name": "Phường Bến Thành"}, {"code": 26743, "name": "Phường Đa Kao"}]
+                  },
+                  {
+                    "code": 770,
+                    "name": "Quận 3",
+                    "wards": [{"code": 26830, "name": "Phường Võ Thị Sáu"}]
+                  },
+                  {
+                    "code": 778,
+                    "name": "Quận Bình Thạnh",
+                    "wards": [
+                      {"code": 27136, "name": "Phường 1"}, 
+                      {"code": 27139, "name": "Phường 2"}, 
+                      {"code": 27150, "name": "Phường 15"},
+                      {"code": 27170, "name": "Phường 25"}
+                    ]
+                  },
+                  {
+                    "code": 785,
+                    "name": "Huyện Bình Chánh",
+                    "wards": [{"code": 27616, "name": "Xã Vĩnh Lộc A"}, {"code": 27619, "name": "Xã Vĩnh Lộc B"}, {"code": 27622, "name": "Xã Phạm Văn Hai"}]
+                  }
+                ]
+              },
+              {
+                "code": 1,
+                "name": "Thành phố Hà Nội",
+                "districts": [
+                  {
+                    "code": 1,
+                    "name": "Quận Ba Đình",
+                    "wards": [{"code": 1, "name": "Phường Phúc Xá"}, {"code": 4, "name": "Phường Trúc Bạch"}]
+                  },
+                  {
+                    "code": 2,
+                    "name": "Quận Hoàn Kiếm",
+                    "wards": [{"code": 40, "name": "Phường Hàng Bạc"}, {"code": 43, "name": "Phường Hàng Đào"}]
+                  }
+                ]
+              },
+              {
+                "code": 48,
+                "name": "Thành phố Đà Nẵng",
+                "districts": [
+                  {
+                    "code": 490,
+                    "name": "Quận Hải Châu",
+                    "wards": [{"code": 20197, "name": "Phường Hòa Cường Bắc"}]
+                  }
+                ]
+              }
+            ];
+          }
+          populateProvinces();
+          prefillAddress(userObj);
+        }
+
+        // Event listeners for select changes
+        provinceSel.addEventListener("change", () => {
+          const provVal = provinceSel.value;
+          districtSel.innerHTML = '<option value="" disabled selected>Chọn Quận/Huyện...</option>';
+          districtSel.disabled = true;
+          districtCust.classList.add("d-none");
+          districtCust.required = false;
+          
+          wardSel.innerHTML = '<option value="" disabled selected>Chọn Phường/Xã...</option>';
+          wardSel.disabled = true;
+          wardCust.classList.add("d-none");
+          wardCust.required = false;
+          
+          if (provVal === "Khác") {
+            provinceCust.classList.remove("d-none");
+            provinceCust.required = true;
+            
+            districtSel.innerHTML = '<option value="Khác">Nhập Quận/Huyện thủ công...</option>';
+            districtSel.value = "Khác";
+            districtSel.disabled = false;
+            districtCust.classList.remove("d-none");
+            districtCust.required = true;
+            
+            wardSel.innerHTML = '<option value="Khác">Nhập Phường/Xã thủ công...</option>';
+            wardSel.value = "Khác";
+            wardSel.disabled = false;
+            wardCust.classList.remove("d-none");
+            wardCust.required = true;
+          } else {
+            provinceCust.classList.add("d-none");
+            provinceCust.required = false;
+            
+            const provObj = locationData.find(p => p.name === provVal);
+            if (provObj && provObj.districts) {
+              districtSel.disabled = false;
+              provObj.districts.forEach(dist => {
+                districtSel.innerHTML += `<option value="${dist.name}">${dist.name}</option>`;
+              });
+              districtSel.innerHTML += '<option value="Khác">Quận / Huyện khác...</option>';
+            }
+          }
+        });
+
+        districtSel.addEventListener("change", () => {
+          const provVal = provinceSel.value;
+          const distVal = districtSel.value;
+          
+          wardSel.innerHTML = '<option value="" disabled selected>Chọn Phường/Xã...</option>';
+          wardSel.disabled = true;
+          wardCust.classList.add("d-none");
+          wardCust.required = false;
+          
+          if (distVal === "Khác") {
+            districtCust.classList.remove("d-none");
+            districtCust.required = true;
+            
+            wardSel.innerHTML = '<option value="Khác">Nhập Phường/Xã thủ công...</option>';
+            wardSel.value = "Khác";
+            wardSel.disabled = false;
+            wardCust.classList.remove("d-none");
+            wardCust.required = true;
+          } else {
+            districtCust.classList.add("d-none");
+            districtCust.required = false;
+            
+            const provObj = locationData.find(p => p.name === provVal);
+            if (provObj && provObj.districts) {
+              const distObj = provObj.districts.find(d => d.name === distVal);
+              if (distObj && distObj.wards) {
+                wardSel.disabled = false;
+                distObj.wards.forEach(ward => {
+                  wardSel.innerHTML += `<option value="${ward.name}">${ward.name}</option>`;
+                });
+                wardSel.innerHTML += '<option value="Khác">Phường / Xã khác...</option>';
+              }
+            }
+          }
+        });
+
+        wardSel.addEventListener("change", () => {
+          const wardVal = wardSel.value;
+          if (wardVal === "Khác") {
+            wardCust.classList.remove("d-none");
+            wardCust.required = true;
+          } else {
+            wardCust.classList.add("d-none");
+            wardCust.required = false;
+          }
+        });
+
+        // Fill user details
+        document.getElementById("checkout-name").value = user.full_name || "";
+        document.getElementById("checkout-email").value = user.email || "";
+        document.getElementById("checkout-phone").value = user.phone || "";
+
+        // Load dynamic GSO address list
+        await loadLocationData(user);
+
+        // Render order details
+        renderOrderSummary();
+
+        // Set up payment method listener
+        const payCod = document.getElementById("pay-cod");
+        const payBank = document.getElementById("pay-bank");
+        const payMomo = document.getElementById("pay-momo");
+        const bankDetails = document.getElementById("bank-details-box");
+        const momoDetails = document.getElementById("momo-details-box");
+
+        payCod.addEventListener("change", () => {
+          bankDetails.classList.add("d-none");
+          momoDetails.classList.add("d-none");
+        });
+        payBank.addEventListener("change", () => {
+          bankDetails.classList.remove("d-none");
+          momoDetails.classList.add("d-none");
+        });
+        payMomo.addEventListener("change", () => {
+          bankDetails.classList.add("d-none");
+          momoDetails.classList.remove("d-none");
+        });
+
+        // Submit order form
+        document
+          .getElementById("checkout-form")
+          .addEventListener("submit", submitOrderHandler);
+      });
+
+      function renderOrderSummary() {
+        const list = document.getElementById("checkout-items-list");
+        list.innerHTML = "";
+
+        checkoutData.items.forEach((item) => {
+          list.innerHTML += `
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="position-relative">
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark" style="font-size: 0.65rem;">
+                                ${item.quantity}
+                            </span>
+                            <div class="border" style="width: 50px; height: 67px; background-color: #f5f5f5;">
+                                <img src="${item.primary_image || "../assets/images/products/cargo-black-1.jpg"}" alt="${item.name}" class="w-100 h-100 object-fit-cover">
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0" style="font-size: 0.8rem; font-weight: 500;">${item.name}</h6>
+                            <span class="text-muted" style="font-size: 0.72rem;">Size: ${item.size} | Màu: ${item.color}</span>
+                        </div>
+                        <span class="fw-semibold text-end" style="font-size: 0.8rem;">${formatCurrency(item.price * item.quantity)}</span>
+                    </div>
+                `;
+        });
+
+        document.getElementById("checkout-subtotal").textContent =
+          formatCurrency(checkoutData.subtotal);
+        const bankDetailsTotal = document.getElementById("bank-details-total");
+        if (bankDetailsTotal) {
+          bankDetailsTotal.textContent = formatCurrency(checkoutData.final_amount);
+        }
+
+        if (checkoutData.discount > 0) {
+          document.getElementById("checkout-voucher-code").textContent =
+            checkoutData.voucher_code;
+          document.getElementById("checkout-discount").textContent =
+            `-${formatCurrency(checkoutData.discount)}`;
+          document
+            .getElementById("checkout-discount-row")
+            .classList.remove("d-none");
+        } else {
+          document
+            .getElementById("checkout-discount-row")
+            .classList.add("d-none");
+        }
+
+        document.getElementById("checkout-final-total").textContent =
+          formatCurrency(checkoutData.final_amount);
+      }
+
+      async function submitOrderHandler(e) {
+        e.preventDefault();
+
+        const btn = document.getElementById("btn-place-order");
+        btn.disabled = true;
+        btn.textContent = "Đang Xử Lý Đơn Hàng...";
+
+        const name = document.getElementById("checkout-name").value.trim();
+        const email = document.getElementById("checkout-email").value.trim();
+        const phone = document.getElementById("checkout-phone").value.trim();
+        const provinceSel = document.getElementById("checkout-province");
+        const provinceCust = document.getElementById("checkout-province-custom");
+        const districtSel = document.getElementById("checkout-district");
+        const districtCust = document.getElementById("checkout-district-custom");
+        const wardSel = document.getElementById("checkout-ward");
+        const wardCust = document.getElementById("checkout-ward-custom");
+
+        const provVal = provinceSel.value === "Khác" ? provinceCust.value.trim() : provinceSel.value;
+        const distVal = districtSel.value === "Khác" ? districtCust.value.trim() : districtSel.value;
+        const wardVal = wardSel.value === "Khác" ? wardCust.value.trim() : wardSel.value;
+        const detailVal = document.getElementById("checkout-detail-address").value.trim();
+        
+        const address = `${detailVal}, ${wardVal}, ${distVal}, ${provVal}`;
+        const paymentMethod = document.querySelector(
+          'input[name="payment_method"]:checked',
+        ).value;
+
+        const res = await apiRequest("orders.php?action=create", {
+          method: "POST",
+          body: JSON.stringify({
+            full_name: name,
+            email: email,
+            phone: phone,
+            shipping_address: address,
+            payment_method: paymentMethod,
+            items: checkoutData.items,
+            voucher_code: checkoutData.voucher_code,
+            discount_amount: checkoutData.discount,
+          }),
+        });
+
+        if (res.status === "success" && res.order_code) {
+          // Hide both payment boxes by default
+          document.getElementById("success-bank-transfer-box").classList.add("d-none");
+          document.getElementById("success-momo-box").classList.add("d-none");
+
+          // If payment method is bank transfer, render VietQR
+          if (paymentMethod === "bank_transfer") {
+            const qrImg = document.getElementById("vietqr-image");
+            const amount = checkoutData.final_amount;
+            const addInfo = encodeURIComponent(res.order_code);
+            const accountName = encodeURIComponent("DINH GIA BAO");
+
+            qrImg.src = `https://img.vietqr.io/image/MB-4888888882004-print.png?amount=${amount}&addInfo=${addInfo}&accountName=${accountName}`;
+            document.getElementById("vietqr-amount").textContent =
+              formatCurrency(amount);
+            document.getElementById("success-vietqr-code").textContent =
+              res.order_code;
+            document
+              .getElementById("success-bank-transfer-box")
+              .classList.remove("d-none");
+          } else if (paymentMethod === "momo") {
+            const momoQrImg = document.getElementById("momo-qr-image");
+            const amount = checkoutData.final_amount;
+            const momoPayload = encodeURIComponent(`https://nhantien.momo.vn/0909699257`);
+            momoQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${momoPayload}&color=a50064`;
+
+            document.getElementById("momo-amount").textContent =
+              formatCurrency(amount);
+            document.getElementById("success-momo-desc").textContent =
+              res.order_code;
+            document
+              .getElementById("success-momo-box")
+              .classList.remove("d-none");
+          }
+
+          // Remove cart badge, delete sessionStorage & reset spin wheel state for next visit
+          sessionStorage.removeItem("zchill_checkout");
+          localStorage.removeItem("zchill_spin_has_won");
+          localStorage.removeItem("zchill_spin_coupon_code");
+          localStorage.removeItem("zchill_pending_voucher");
+          updateCartBadge(0);
+
+          // Show success screen
+          document
+            .getElementById("checkout-main-content")
+            .classList.add("d-none");
+          document
+            .getElementById("order-success-screen")
+            .classList.remove("d-none");
+          document.getElementById("success-order-code").textContent =
+            res.order_code;
+
+          showToast("Đặt hàng thành công!");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          showToast(
+            res.message ||
+              "Đặt hàng thất bại. Vui lòng kiểm tra lại số lượng tồn kho.",
+            "error",
+          );
+          btn.disabled = false;
+          btn.textContent = "Đặt Hàng Ngay";
+        }
+      }
+    </script>
+  </body>
+</html>

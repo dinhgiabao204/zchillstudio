@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Nhân sự Admin | Z-Chill Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <div id="admin-layout"></div>
+
+    <!-- Admin Account Modal -->
+    <div class="modal fade" id="adminUserModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-0 border-dark">
+                <form id="admin-user-form">
+                    <div class="modal-header border-bottom border-dark">
+                        <h5 class="modal-title text-uppercase fw-bold" style="font-size: 0.9rem;" id="admin-modal-title">Tạo tài khoản Admin mới</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="admin-user-id" value="">
+                        
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="admin-username" class="form-label text-muted" style="font-size: 0.8rem;">Tên đăng nhập *</label>
+                                <input type="text" class="form-control" id="admin-username" required placeholder="admin_editor">
+                            </div>
+                            <div class="col-12">
+                                <label for="admin-email" class="form-label text-muted" style="font-size: 0.8rem;">Email *</label>
+                                <input type="email" class="form-control" id="admin-email" required placeholder="editor@zchillstudio.com">
+                            </div>
+                            <div class="col-12">
+                                <label for="admin-password" class="form-label text-muted" style="font-size: 0.8rem;">Mật khẩu *</label>
+                                <input type="password" class="form-control" id="admin-password" placeholder="Nhập mật khẩu (để trống nếu không đổi)">
+                            </div>
+                            <div class="col-12">
+                                <label for="admin-role" class="form-label text-muted" style="font-size: 0.8rem;">Quyền hạn *</label>
+                                <select class="form-select" id="admin-role" required>
+                                    <option value="admin">Admin Editor</option>
+                                    <option value="super_admin">Super Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-zchill-outline btn-sm" data-bs-dismiss="modal">Đóng</button>
+                        <button type="submit" class="btn btn-zchill btn-sm">Lưu Tài Khoản</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    <script>
+        let adminUserModalObj = null;
+
+        async function initPage(admin) {
+            adminUserModalObj = new bootstrap.Modal(document.getElementById('adminUserModal'));
+            const mainContent = document.getElementById('admin-main-content');
+
+            if (admin.role !== 'super_admin') {
+                mainContent.innerHTML = `
+                    <div class="alert alert-danger rounded-0 py-4 text-center mt-5">
+                        <i class="bi bi-exclamation-triangle display-4"></i>
+                        <h4 class="mt-3 text-uppercase fw-bold">Quyền truy cập bị từ chối</h4>
+                        <p class="mb-0 mt-2 text-muted" style="font-size: 0.85rem;">Bạn không có quyền quản lý tài khoản nhân viên Admin. Chỉ Super Admin mới có quyền truy cập trang này.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            mainContent.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="h3 text-uppercase m-0 fw-bold">Quản lý Tài khoản Admin</h1>
+                    <button class="btn btn-zchill btn-sm" onclick="openAddAdminModal()"><i class="bi bi-plus-circle me-2"></i>Tạo Admin mới</button>
+                </div>
+
+                <div class="border p-4 bg-white shadow-sm">
+                    <div class="table-responsive">
+                        <table class="table align-middle text-center" style="font-size: 0.85rem;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" style="width: 15%;">ID</th>
+                                    <th scope="col" style="width: 25%;">Tên đăng nhập</th>
+                                    <th scope="col" style="width: 25%;">Email</th>
+                                    <th scope="col" style="width: 15%;">Quyền hạn</th>
+                                    <th scope="col" style="width: 20%;">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admins-table-body">
+                                <tr>
+                                    <td colspan="5" class="text-center py-5">Đang tải danh sách Admin...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('admin-user-form').addEventListener('submit', saveAdminUserHandler);
+
+            loadAdmins();
+        }
+
+        async function loadAdmins() {
+            const res = await adminRequest(`${ADMIN_API}?action=list_admins`);
+            const tbody = document.getElementById('admins-table-body');
+            tbody.innerHTML = '';
+
+            if (res.status === 'success' && res.admins) {
+                res.admins.forEach(user => {
+                    const roleBadge = user.role === 'super_admin' 
+                        ? '<span class="badge bg-danger text-uppercase">Super Admin</span>' 
+                        : '<span class="badge bg-secondary text-uppercase">Editor</span>';
+
+                    tbody.innerHTML += `
+                        <tr>
+                            <td class="fw-bold">${user.id}</td>
+                            <td class="fw-semibold">${user.username}</td>
+                            <td>${user.email}</td>
+                            <td>${roleBadge}</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary py-1 px-3 me-2" onclick="editAdmin(${user.id}, '${user.username}', '${user.email}', '${user.role}')"><i class="bi bi-pencil-square"></i> Sửa</button>
+                                <button class="btn btn-sm btn-outline-danger py-1 px-3" onclick="deleteAdmin(${user.id})"><i class="bi bi-trash"></i> Xóa</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-danger">Lỗi tải danh sách Admin.</td></tr>';
+            }
+        }
+
+        function openAddAdminModal() {
+            document.getElementById('admin-user-form').reset();
+            document.getElementById('admin-user-id').value = '';
+            document.getElementById('admin-password').required = true;
+            document.getElementById('admin-modal-title').textContent = 'Tạo tài khoản Admin mới';
+            adminUserModalObj.show();
+        }
+
+        function editAdmin(id, username, email, role) {
+            document.getElementById('admin-modal-title').textContent = `Sửa tài khoản: ${username}`;
+            document.getElementById('admin-user-id').value = id;
+            document.getElementById('admin-username').value = username;
+            document.getElementById('admin-email').value = email;
+            document.getElementById('admin-role').value = role;
+            
+            // Password is not required when editing
+            document.getElementById('admin-password').required = false;
+            document.getElementById('admin-password').value = '';
+            
+            adminUserModalObj.show();
+        }
+
+        async function saveAdminUserHandler(e) {
+            e.preventDefault();
+
+            const id = document.getElementById('admin-user-id').value;
+            const username = document.getElementById('admin-username').value.trim();
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+            const role = document.getElementById('admin-role').value;
+
+            const action = id ? 'update_admin' : 'create_admin';
+
+            const payload = { id, username, email, role };
+            if (password) payload.password = password;
+
+            const res = await adminRequest(`${ADMIN_API}?action=${action}`, {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            });
+
+            if (res.status === 'success') {
+                alert(res.message || "Lưu tài khoản thành công!");
+                adminUserModalObj.hide();
+                loadAdmins();
+            } else {
+                alert(res.message || "Lưu tài khoản thất bại.");
+            }
+        }
+
+        async function deleteAdmin(id) {
+            if (!confirm("Bạn có chắc chắn muốn xóa tài khoản Admin này?")) return;
+
+            const res = await adminRequest(`${ADMIN_API}?action=delete_admin`, {
+                method: 'POST',
+                body: JSON.stringify({ id })
+            });
+
+            if (res.status === 'success') {
+                alert("Đã xóa tài khoản Admin thành công.");
+                loadAdmins();
+            } else {
+                alert(res.message || "Xóa tài khoản thất bại.");
+            }
+        }
+    </script>
+</body>
+</html>

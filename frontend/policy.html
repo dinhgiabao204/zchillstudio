@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chính sách bán hàng | Z-Chill Studio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+    <div id="zchill-header"></div>
+
+    <section class="py-5">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb mb-0 text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.1em;">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Chính sách</li>
+                </ol>
+            </nav>
+
+            <h1 class="h3 text-uppercase mb-5 border-bottom pb-3">Chính sách hoạt động</h1>
+
+            <div class="row g-4">
+                <!-- Navigation Tabs Sidebar -->
+                <div class="col-md-3">
+                    <div class="nav flex-column nav-pills border border-dark rounded-0 bg-light" id="policy-tabs"
+                        role="tablist">
+                        <button
+                            class="nav-link rounded-0 text-start text-uppercase text-dark py-3 px-4 border-bottom active"
+                            id="delivery-tab" data-bs-toggle="pill" data-bs-target="#delivery-pane" type="button"
+                            role="tab"><i class="bi bi-truck me-2"></i>Vận chuyển</button>
+                        <button class="nav-link rounded-0 text-start text-uppercase text-dark py-3 px-4 border-bottom"
+                            id="refund-tab" data-bs-toggle="pill" data-bs-target="#refund-pane" type="button"
+                            role="tab"><i class="bi bi-arrow-left-right me-2"></i>Đổi trả</button>
+                        <button class="nav-link rounded-0 text-start text-uppercase text-dark py-3 px-4 border-bottom"
+                            id="warranty-tab" data-bs-toggle="pill" data-bs-target="#warranty-pane" type="button"
+                            role="tab"><i class="bi bi-shield-check me-2"></i>Bảo hành</button>
+                        <button class="nav-link rounded-0 text-start text-uppercase text-dark py-3 px-4" id="faq-tab"
+                            data-bs-toggle="pill" data-bs-target="#faq-pane" type="button" role="tab"><i
+                                class="bi bi-question-circle me-2"></i>Hỏi đáp (FAQ)</button>
+                    </div>
+                </div>
+
+                <!-- Tabs Content -->
+                <div class="col-md-9">
+                    <div class="tab-content border p-4 p-md-5 bg-white" id="policy-tabs-content">
+
+                        <!-- Delivery Pane -->
+                        <div class="tab-pane fade show active" id="delivery-pane" role="tabpanel">
+                            <h4 class="h5 mb-4 text-uppercase border-bottom pb-2 fw-bold"
+                                style="letter-spacing: 0.05em;">Chính sách vận chuyển & Giao hàng</h4>
+                            <p class="text-muted" style="font-size: 0.82rem; line-height: 1.8;">
+                                Z-Chill Studio hợp tác với các đơn vị vận chuyển hàng đầu như Giao Hàng Nhanh (GHN),
+                                Viettel Post để giao sản phẩm tận tay khách hàng trên toàn quốc.
+                            </p>
+                            <h6 class="mt-4 mb-2 text-dark font-semibold">1. Chi phí vận chuyển</h6>
+                            <ul class="text-muted" style="font-size: 0.82rem; line-height: 1.8;">
+                                <li>Miễn phí vận chuyển (Freeship) toàn quốc đối với tất cả đơn hàng từ 200.000đ trở
+                                    lên.</li>
+                                <li>Đối với đơn hàng dưới 200.000đ, phí ship đồng giá (Flat rate) là 30.000đ.</li>
+                            </ul>
+                            <h6 class="mt-4 mb-2 text-dark font-semibold">2. Thời gian giao nhận</h6>
+                            <ul class="text-muted" style="font-size: 0.82rem; line-height: 1.8;">
+                                <li>Khu vực nội thành TP. Hồ Chí Minh: 1 - 2 ngày làm việc.</li>
+                                <li>Khu vực ngoại thành & các tỉnh/thành phố khác: 2 - 4 ngày làm việc.</li>
+                                <li>Vào các dịp Flash Sale lớn hoặc thời tiết xấu, thời gian giao hàng có thể kéo dài
+                                    thêm 1 - 2 ngày.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Refund Pane -->
+                        <div class="tab-pane fade" id="refund-pane" role="tabpanel">
+                            <h4 class="h5 mb-4 text-uppercase border-bottom pb-2 fw-bold"
+                                style="letter-spacing: 0.05em;">Chính sách đổi trả sản phẩm</h4>
+                            <p class="text-muted" style="font-size: 0.82rem; line-height: 1.8;">
+                                Với mục tiêu đem lại sự hài lòng cao nhất cho khách hàng, Z-Chill Studio hỗ trợ đổi trả
+                                sản phẩm dễ dàng trong thời gian quy định.
+                            </p>
+                            <h6 class="mt-4 mb-2 text-dark font-semibold">1. Điều kiện đổi trả</h6>
+                            <ul class="text-muted" style="font-size: 0.82rem; line-height: 1.8;">
+                                <li>Sản phẩm được đổi trả trong vòng 7 ngày kể từ ngày nhận hàng thành công.</li>
+                                <li>Sản phẩm còn nguyên nhãn mác, tag áo, hóa đơn mua hàng và chưa qua giặt ủi hoặc sử
+                                    dụng.</li>
+                                <li>Không áp dụng đổi trả đối với hàng phụ kiện hoặc các sản phẩm nằm trong chương trình
+                                    xả kho giảm giá sâu (Clearance Sale) trên 50%.</li>
+                            </ul>
+                            <h6 class="mt-4 mb-2 text-dark font-semibold">2. Chi phí đổi size/màu</h6>
+                            <ul class="text-muted" style="font-size: 0.82rem; line-height: 1.8;">
+                                <li>Lỗi do phía Z-Chill Studio (gửi sai size, sai mẫu, lỗi vải...): Miễn phí hoàn toàn
+                                    phí vận chuyển 2 chiều.</li>
+                                <li>Nhu cầu phát sinh từ khách hàng (đổi size, đổi màu vì không hợp dáng): Khách hàng
+                                    vui lòng thanh toán phí ship 2 chiều.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Warranty Pane -->
+                        <div class="tab-pane fade" id="warranty-pane" role="tabpanel">
+                            <h4 class="h5 mb-4 text-uppercase border-bottom pb-2 fw-bold"
+                                style="letter-spacing: 0.05em;">Chính sách bảo hành sản phẩm</h4>
+                            <p class="text-muted" style="font-size: 0.82rem; line-height: 1.8;">
+                                Z-Chill Studio cam kết bảo hành chất lượng sản phẩm chu đáo để đem lại sự an tâm tuyệt
+                                đối khi khách hàng tin dùng trang phục của chúng tôi.
+                            </p>
+                            <h6 class="mt-4 mb-2 text-dark font-semibold">1. Thời gian bảo hành</h6>
+                            <ul class="text-muted" style="font-size: 0.82rem; line-height: 1.8;">
+                                <li>Bảo hành khóa kéo, đường chỉ may, cúc áo trong vòng 30 ngày kể từ ngày mua.</li>
+                                <li>Không bảo hành đối với các lỗi phát sinh do quá trình bảo quản sai cách (sử dụng
+                                    thuốc tẩy mạnh, phơi trực tiếp dưới nắng gắt gây phai màu, sấy nóng làm co rút
+                                    vải...).</li>
+                            </ul>
+                            <h6 class="mt-4 mb-2 text-dark font-semibold">2. Quy trình gửi bảo hành</h6>
+                            <p class="text-muted" style="font-size: 0.82rem; line-height: 1.8;">
+                                Khách hàng vui lòng chụp ảnh lỗi sản phẩm gửi về Zalo Hotline
+                                <strong>0909699257</strong> hoặc email <strong>Zchillstudio@gmail.com</strong>. Đội ngũ
+                                chăm sóc khách hàng của Z-Chill sẽ phản hồi và hướng dẫn chi tiết các bước xử lý gửi sửa
+                                sản phẩm nhanh nhất.
+                            </p>
+                        </div>
+
+                        <!-- FAQ Pane -->
+                        <div class="tab-pane fade" id="faq-pane" role="tabpanel">
+                            <h4 class="h5 mb-4 text-uppercase border-bottom pb-2 fw-bold"
+                                style="letter-spacing: 0.05em;">Câu hỏi thường gặp (FAQ)</h4>
+                            <p class="text-muted" style="font-size: 0.82rem; line-height: 1.8;">
+                                Giải đáp nhanh những thắc mắc phổ biến của quý khách hàng về dịch vụ và sản phẩm của
+                                Z-Chill Studio.
+                            </p>
+
+                            <h6 class="mt-4 mb-2 text-dark fw-bold">1. Làm thế nào để tôi chọn đúng size áo?</h6>
+                            <p class="text-muted" style="font-size: 0.82rem; line-height: 1.8; margin-left: 15px;">
+                                Bạn có thể tham khảo <strong>Bảng Size Hướng Dẫn</strong> (ở trang chi tiết mỗi sản
+                                phẩm) hoặc sử dụng <strong>Công cụ đề xuất size tự động</strong> bằng cách nhập chiều
+                                cao và cân nặng để hệ thống gợi ý size chính xác nhất.
+                            </p>
+
+                            <h6 class="mt-4 mb-2 text-dark fw-bold">2. Shop có giao hàng toàn quốc không và mất bao lâu?
+                            </h6>
+                            <p class="text-muted" style="font-size: 0.82rem; line-height: 1.8; margin-left: 15px;">
+                                Z-Chill Studio hỗ trợ giao hàng toàn quốc. Thời gian nhận hàng là từ <strong>1 - 2
+                                    ngày</strong> đối với khu vực TP. Hồ Chí Minh và <strong>2 - 4 ngày</strong> đối với
+                                các tỉnh thành khác.
+                            </p>
+
+                            <h6 class="mt-4 mb-2 text-dark fw-bold">3. Tôi có thể đổi hàng nếu mặc không vừa hay không?
+                            </h6>
+                            <p class="text-muted" style="font-size: 0.82rem; line-height: 1.8; margin-left: 15px;">
+                                Có. Shop hỗ trợ đổi hàng trong vòng <strong>7 ngày</strong> kể từ khi nhận sản phẩm
+                                thành công với điều kiện sản phẩm còn nguyên mác, tag, chưa qua giặt ủi hoặc sử dụng.
+                                Quý khách vui lòng thanh toán phí vận chuyển 2 chiều khi đổi size/màu do nhu cầu cá
+                                nhân.
+                            </p>
+
+                            <h6 class="mt-4 mb-2 text-dark fw-bold">4. Các hình thức thanh toán được hỗ trợ là gì?</h6>
+                            <p class="text-muted" style="font-size: 0.82rem; line-height: 1.8; margin-left: 15px;">
+                                Chúng tôi hỗ trợ nhiều hình thức thanh toán linh hoạt: Thanh toán khi nhận hàng (COD),
+                                Chuyển khoản ngân hàng nhanh (VietQR tự động quét mã) và ví điện tử MoMo.
+                            </p>
+
+                            <h6 class="mt-4 mb-2 text-dark fw-bold">5. Tôi muốn liên hệ trực tiếp thì liên hệ qua đâu?
+                            </h6>
+                            <p class="text-muted" style="font-size: 0.82rem; line-height: 1.8; margin-left: 15px;">
+                                Bạn có thể gửi biểu mẫu liên hệ ở trang <strong>Contact</strong>, gọi trực tiếp hotline
+                                <strong>0909699257</strong> hoặc chat qua Zalo/Email để được hỗ trợ nhanh nhất.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="zchill-footer"></div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Read tab query parameter and activate corresponding tab
+            const tabParam = getQueryParam('tab');
+            if (tabParam) {
+                const targetTab = document.getElementById(`${tabParam}-tab`);
+                const targetPane = document.getElementById(`${tabParam}-pane`);
+
+                if (targetTab && targetPane) {
+                    // Reset active tabs
+                    document.querySelectorAll('#policy-tabs button').forEach(btn => btn.classList.remove('active'));
+                    document.querySelectorAll('#policy-tabs-content .tab-pane').forEach(pane => {
+                        pane.classList.remove('show', 'active');
+                    });
+
+                    targetTab.classList.add('active');
+                    targetPane.classList.add('show', 'active');
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản phẩm yêu thích | Z-Chill Studio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <div id="zchill-header"></div>
+
+    <section class="py-5">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb mb-0 text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.1em;">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Sản phẩm yêu thích</li>
+                </ol>
+            </nav>
+
+            <h1 class="h3 text-uppercase mb-5 border-bottom pb-3">Danh sách sản phẩm yêu thích</h1>
+
+            <div id="wishlist-empty-state" class="text-center py-5 d-none">
+                <i class="bi bi-heartbreak display-1 text-muted mb-4 d-block"></i>
+                <h4 class="h5 text-uppercase fw-semibold mb-3">Danh sách yêu thích trống</h4>
+                <p class="text-muted mb-4" style="font-size: 0.85rem;">Bạn chưa lưu sản phẩm yêu thích nào. Hãy khám phá ngay các bộ sưu tập của chúng tôi.</p>
+                <a href="products.html" class="btn btn-zchill px-4 py-2.5 text-uppercase fw-bold" style="font-size: 0.75rem; letter-spacing: 0.1em;">Khám phá bộ sưu tập</a>
+            </div>
+
+            <div class="row g-4" id="wishlist-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </section>
+
+    <div id="zchill-footer"></div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWishlist();
+        });
+
+        function renderWishlist() {
+            const wishlist = JSON.parse(localStorage.getItem('zchill_wishlist') || '[]');
+            const grid = document.getElementById('wishlist-grid');
+            const emptyState = document.getElementById('wishlist-empty-state');
+
+            if (wishlist.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('d-none');
+                return;
+            }
+
+            emptyState.classList.add('d-none');
+            grid.innerHTML = '';
+
+            wishlist.forEach(item => {
+                const hasSale = item.sale_price !== null && item.sale_price < item.price;
+                const displayPrice = hasSale ? formatCurrency(item.sale_price) : formatCurrency(item.price);
+                const oldPrice = hasSale ? `<span class="product-price-old">${formatCurrency(item.price)}</span>` : '';
+                const badge = (hasSale) ? `<span class="product-badge badge-sale">SALE</span>` : '';
+                const image = item.primary_image || '../assets/images/products/cargo-black-1.jpg';
+
+                grid.innerHTML += `
+                    <div class="col-6 col-md-4 col-lg-3" id="wishlist-item-${item.id}">
+                        <div class="product-card">
+                            <div class="product-img-wrapper">
+                                ${badge}
+                                <a href="product-detail.php?slug=${item.slug}">
+                                    <img src="${image}" alt="${item.name}">
+                                </a>
+                                <button onclick="removeFromWishlist(${item.id})" class="btn position-absolute top-0 end-0 m-2 bg-white rounded-circle p-2 shadow-sm d-flex align-items-center justify-content-center border-0" style="width: 32px; height: 32px; z-index: 10;" title="Xóa khỏi yêu thích">
+                                    <i class="bi bi-trash text-danger" style="font-size: 0.9rem;"></i>
+                                </button>
+                                <a href="product-detail.php?slug=${item.slug}" class="product-quick-view">Xem chi tiết</a>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">Yêu thích</span>
+                                <a href="product-detail.php?slug=${item.slug}"><h3 class="product-name">${item.name}</h3></a>
+                                <div class="product-price-wrapper">
+                                    <span class="product-price">${displayPrice}</span>
+                                    ${oldPrice}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function removeFromWishlist(id) {
+            let wishlist = JSON.parse(localStorage.getItem('zchill_wishlist') || '[]');
+            wishlist = wishlist.filter(item => item.id !== id);
+            localStorage.setItem('zchill_wishlist', JSON.stringify(wishlist));
+            
+            // Re-render
+            renderWishlist();
+            
+            // Show toast
+            showToast("Đã xóa sản phẩm khỏi danh sách yêu thích.");
+
+            // Update badge
+            if (typeof updateWishlistBadge === 'function') {
+                updateWishlistBadge(wishlist.length);
+            }
+        }
+    </script>
+</body>
+</html>

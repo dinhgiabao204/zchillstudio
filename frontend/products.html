@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | Z-Chill Studio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <div id="zchill-header"></div>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.1em;">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Collections</li>
+                        </ol>
+                    </nav>
+                    <h1 class="h2 mt-2 mb-0" id="collection-title">Collections</h1>
+                </div>
+                <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                    <div class="d-inline-flex align-items-center gap-2">
+                        <span class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.1em;">Sắp xếp:</span>
+                        <select class="form-select form-select-sm border-dark rounded-0 py-1" style="width: 200px; font-size: 0.8rem;" id="sort-selector">
+                            <option value="newest">Mới nhất</option>
+                            <option value="best_selling">Bán chạy nhất</option>
+                            <option value="price_asc">Giá tăng dần</option>
+                            <option value="price_desc">Giá giảm dần</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Sidebar Filters -->
+                <div class="col-lg-3">
+                    <div class="border p-4 bg-light">
+                        <h4 class="h5 mb-4 text-uppercase border-bottom pb-2">Bộ Lọc</h4>
+                        
+                        <!-- Categories Filter -->
+                        <div class="mb-4">
+                            <h6 class="filter-title">Danh mục</h6>
+                            <ul class="filter-list" id="category-filter-list">
+                                <li><a href="#" class="filter-link active" data-category="">Tất cả</a></li>
+                                <li><a href="#" class="filter-link" data-category="streetwear">Streetwear</a></li>
+                                <li><a href="#" class="filter-link" data-category="ao-thun">Áo thun</a></li>
+                                <li><a href="#" class="filter-link" data-category="new-arrival">New Arrival</a></li>
+                                <li><a href="#" class="filter-link" data-category="sale">Sale</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Price range Filter -->
+                        <div class="mb-4">
+                            <h6 class="filter-title">Khoảng Giá</h6>
+                            <div class="row g-2 align-items-center">
+                                <div class="col-5">
+                                    <input type="number" class="form-control form-control-sm border-dark py-1 text-center" id="filter-min-price" placeholder="Min">
+                                </div>
+                                <div class="col-2 text-center text-muted">-</div>
+                                <div class="col-5">
+                                    <input type="number" class="form-control form-control-sm border-dark py-1 text-center" id="filter-max-price" placeholder="Max">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Size Filter -->
+                        <div class="mb-4">
+                            <h6 class="filter-title">Kích cỡ</h6>
+                            <div class="size-selector" id="size-filter-list">
+                                <div class="size-option" data-size="S">S</div>
+                                <div class="size-option" data-size="M">M</div>
+                                <div class="size-option" data-size="L">L</div>
+                                <div class="size-option" data-size="XL">XL</div>
+                            </div>
+                        </div>
+
+                        <!-- Color Filter -->
+                        <div class="mb-4">
+                            <h6 class="filter-title">Màu sắc</h6>
+                            <div class="color-selector" id="color-filter-list">
+                                <div class="color-option" style="background-color: #000000;" data-color="Black" title="Black"></div>
+                                <div class="color-option" style="background-color: #ffffff;" data-color="White" title="White"></div>
+                                <div class="color-option" style="background-color: #808080;" data-color="Grey" title="Grey"></div>
+                                <div class="color-option" style="background-color: #556B2F;" data-color="Olive" title="Olive"></div>
+                                <div class="color-option" style="background-color: #36454F;" data-color="Charcoal" title="Charcoal"></div>
+                                <div class="color-option" style="background-color: #FFFDD0;" data-color="Cream" title="Cream"></div>
+                                <div class="color-option" style="background-color: #8F9779;" data-color="Sage" title="Sage"></div>
+                                <div class="color-option" style="background-color: #f5f5dc;" data-color="Beige" title="Beige"></div>
+                                <div class="color-option" style="background-color: #ffc0cb;" data-color="Pink" title="Pink"></div>
+                                <div class="color-option" style="background-color: #8B4513;" data-color="Brown" title="Brown"></div>
+                            </div>
+                        </div>
+
+                        <!-- Sale checkbox Filter -->
+                        <div class="mb-4 form-check">
+                            <input type="checkbox" class="form-check-input border-dark" id="filter-sale-only">
+                            <label class="form-check-label text-uppercase fw-semibold" for="filter-sale-only" style="font-size: 0.75rem; cursor: pointer;">Chỉ sản phẩm khuyến mãi</label>
+                        </div>
+
+                        <!-- Apply Filter button -->
+                        <button class="btn btn-zchill w-100 py-2 btn-sm" id="btn-apply-filters">Áp Dụng Bộ Lọc</button>
+                        <button class="btn btn-zchill-outline w-100 py-2 btn-sm mt-2" id="btn-clear-filters">Xóa Bộ Lọc</button>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="col-lg-9">
+                    <div class="row g-4" id="products-grid">
+                        <!-- Loaded dynamically by Javascript -->
+                        <div class="col-12 text-center py-5">
+                            <div class="spinner-border text-dark" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="zchill-footer"></div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        // Track current filters
+        let activeCategory = getQueryParam('category') || '';
+        let activeSearch = getQueryParam('search') || '';
+        let activeSale = getQueryParam('sale') || '';
+        let activeNew = getQueryParam('new') || '';
+        let activeSize = '';
+        let activeColor = '';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check and sync elements with URL parameters
+            if (activeSearch) {
+                document.getElementById('collection-title').textContent = `Kết quả tìm kiếm: "${activeSearch}"`;
+            } else if (activeCategory) {
+                let displayName = activeCategory;
+                if (activeCategory === 'new-arrival') displayName = 'New Arrival';
+                else if (activeCategory === 'sale') displayName = 'Sale';
+                else if (activeCategory === 'streetwear') displayName = 'Streetwear';
+                else if (activeCategory === 'ao-thun') displayName = 'Áo thun';
+                document.getElementById('collection-title').textContent = displayName;
+                // Highlight category in sidebar
+                highlightCategory(activeCategory);
+            } else if (activeSale == '1') {
+                document.getElementById('collection-title').textContent = 'Flash Sale';
+                document.getElementById('filter-sale-only').checked = true;
+            } else if (activeNew == '1') {
+                document.getElementById('collection-title').textContent = 'New Arrivals';
+            }
+
+            // Load products
+            await loadProducts();
+
+            // Setup Event listeners
+            // Category links
+            document.querySelectorAll('#category-filter-list .filter-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.querySelectorAll('#category-filter-list .filter-link').forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    activeCategory = link.dataset.category;
+                    activeSearch = ''; // Clear search when category is clicked
+                    document.getElementById('collection-title').textContent = activeCategory ? link.textContent : 'Collections';
+                    
+                    // Filter and load products immediately
+                    loadProducts();
+                });
+            });
+
+            // Size selector
+            document.querySelectorAll('#size-filter-list .size-option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    if (opt.classList.contains('active')) {
+                        opt.classList.remove('active');
+                        activeSize = '';
+                    } else {
+                        document.querySelectorAll('#size-filter-list .size-option').forEach(o => o.classList.remove('active'));
+                        opt.classList.add('active');
+                        activeSize = opt.dataset.size;
+                    }
+                });
+            });
+
+            // Color selector
+            document.querySelectorAll('#color-filter-list .color-option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    if (opt.classList.contains('active')) {
+                        opt.classList.remove('active');
+                        activeColor = '';
+                    } else {
+                        document.querySelectorAll('#color-filter-list .color-option').forEach(o => o.classList.remove('active'));
+                        opt.classList.add('active');
+                        activeColor = opt.dataset.color;
+                    }
+                });
+            });
+
+            // Apply filters button
+            document.getElementById('btn-apply-filters').addEventListener('click', () => {
+                loadProducts();
+            });
+
+            // Clear filters button
+            document.getElementById('btn-clear-filters').addEventListener('click', () => {
+                document.querySelectorAll('#category-filter-list .filter-link').forEach(l => l.classList.remove('active'));
+                document.querySelector('#category-filter-list .filter-link[data-category=""]').classList.add('active');
+                document.querySelectorAll('#size-filter-list .size-option').forEach(o => o.classList.remove('active'));
+                document.querySelectorAll('#color-filter-list .color-option').forEach(o => o.classList.remove('active'));
+                document.getElementById('filter-min-price').value = '';
+                document.getElementById('filter-max-price').value = '';
+                document.getElementById('filter-sale-only').checked = false;
+
+                activeCategory = '';
+                activeSearch = '';
+                activeSale = '';
+                activeNew = '';
+                activeSize = '';
+                activeColor = '';
+                document.getElementById('collection-title').textContent = 'Collections';
+
+                loadProducts();
+            });
+
+            // Sort selector change
+            document.getElementById('sort-selector').addEventListener('change', () => {
+                loadProducts();
+            });
+        });
+
+        function highlightCategory(cat) {
+            document.querySelectorAll('#category-filter-list .filter-link').forEach(link => {
+                if (link.dataset.category === cat) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        async function loadProducts() {
+            const minPrice = document.getElementById('filter-min-price').value;
+            const maxPrice = document.getElementById('filter-max-price').value;
+            const saleOnly = document.getElementById('filter-sale-only').checked ? '1' : activeSale;
+            const sort = document.getElementById('sort-selector').value;
+
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-dark" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            `;
+
+            // Build query URL
+            let query = `products.php?action=list&sort=${sort}`;
+            if (activeCategory) {
+                if (activeCategory === 'new-arrival') {
+                    query += `&new=1`;
+                } else if (activeCategory === 'sale') {
+                    query += `&sale=1`;
+                } else {
+                    query += `&category=${activeCategory}`;
+                }
+            }
+            if (activeSearch) query += `&search=${encodeURIComponent(activeSearch)}`;
+            if (minPrice) query += `&min_price=${minPrice}`;
+            if (maxPrice) query += `&max_price=${maxPrice}`;
+            if (activeSize) query += `&size=${activeSize}`;
+            if (activeColor) query += `&color=${activeColor}`;
+            if (saleOnly && activeCategory !== 'sale') query += `&sale=1`;
+            if (activeNew && activeCategory !== 'new-arrival') query += `&new=1`;
+
+            const res = await apiRequest(query);
+            
+            if (res.status === 'success' && res.products) {
+                grid.innerHTML = '';
+                if (res.products.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-12 text-center py-5 text-muted">
+                            <i class="bi bi-info-circle display-4"></i>
+                            <p class="mt-3">Không tìm thấy sản phẩm nào khớp với bộ lọc.</p>
+                        </div>
+                    `;
+                } else {
+                    res.products.forEach(prod => {
+                        grid.innerHTML += renderProductCard(prod);
+                    });
+                }
+            } else {
+                grid.innerHTML = `
+                    <div class="col-12 text-center py-5 text-danger">
+                        <i class="bi bi-exclamation-triangle display-4"></i>
+                        <p class="mt-3">Lỗi tải sản phẩm. Vui lòng tải lại trang.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderProductCard(prod) {
+            const hasSale = prod.sale_price !== null && prod.sale_price < prod.price;
+            const displayPrice = hasSale ? formatCurrency(prod.sale_price) : formatCurrency(prod.price);
+            const oldPrice = hasSale ? `<span class="product-price-old">${formatCurrency(prod.price)}</span>` : '';
+            const badge = prod.is_sale == 1 || hasSale ? `<span class="product-badge badge-sale">SALE</span>` : (prod.is_new == 1 ? `<span class="product-badge badge-new">NEW</span>` : '');
+            
+            const image = prod.primary_image || '../assets/images/products/cargo-black-1.jpg';
+
+            return `
+                <div class="col-6 col-md-4">
+                    <div class="product-card">
+                        <a href="product-detail.php?slug=${prod.slug}">
+                            <div class="product-img-wrapper">
+                                ${badge}
+                                <img src="${image}" alt="${prod.name}">
+                                <div class="product-quick-view">Quick View</div>
+                            </div>
+                        </a>
+                        <div class="product-info">
+                            <span class="product-category">${prod.category_name || 'Collection'}</span>
+                            <a href="product-detail.php?slug=${prod.slug}"><h3 class="product-name">${prod.name}</h3></a>
+                            <div class="product-price-wrapper">
+                                <span class="product-price">${displayPrice}</span>
+                                ${oldPrice}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

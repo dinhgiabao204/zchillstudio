@@ -1,0 +1,1 @@
+INSERT INTO `admins` (`username`, `email`, `password`, `role`) VALUES ('giabaoadmin123', 'giabaoadmin123@zchillstudio.com', '$2y$10$JYMCp92uObM/4RjorBbwCeEb9w/rUcfDMqeKIkDKiBbXQ2oMFyWMm', 'super_admin');

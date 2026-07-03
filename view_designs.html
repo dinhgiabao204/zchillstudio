@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z-Chill Studio - BST Thiết Kế Gen-Z mới</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: #1f2833;
+            --accent-color: #66fcf1;
+            --text-primary: #ffffff;
+            --text-secondary: #c5c6c7;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding-bottom: 80px;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .header-title {
+            background: linear-gradient(45deg, #ffffff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 252, 241, 0.1);
+        }
+
+        .img-container {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            background-color: #121212;
+            overflow: hidden;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .img-container img {
+            transform: scale(1.05);
+        }
+
+        .badge-color {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid white;
+            margin-right: 8px;
+        }
+
+        .badge-acid { background-color: #555c64; }
+        .badge-cream { background-color: #f5f2eb; }
+        .badge-black { background-color: #000000; }
+        .badge-sage { background-color: #8fa08e; }
+        .badge-olive { background-color: #556b2f; }
+
+        .notice-box {
+            background: rgba(102, 252, 241, 0.05);
+            border: 1px dashed var(--accent-color);
+            border-radius: 12px;
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="py-5 text-center">
+        <div class="container">
+            <span class="text-uppercase tracking-wider text-muted small" style="letter-spacing: 0.3em;">Catalog Review</span>
+            <h1 class="display-5 mt-2 mb-3 header-title">BST THIẾT KẾ GEN-Z TRENDING</h1>
+            <p class="text-muted col-lg-6 mx-auto">Bộ sưu tập các mẫu áo phông, áo hoodie và quần cargo mang đậm hơi thở streetwear được tạo bởi AI dành riêng cho Z-Chill Studio.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 3 Mẫu thiết kế đặc trưng in logo Z-Chill -->
+        <section class="mb-5">
+            <h2 class="h4 text-uppercase border-bottom border-secondary pb-3 mb-4" style="color: var(--accent-color);">
+                1. Mẫu Signature (Có in Logo/Chữ Z-Chill)
+            </h2>
+            <div class="row g-4">
+                <!-- Acid Wash Tee -->
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="img-container">
+                            <img src="assets/images/products/zchill_acid_wash.png" alt="Z-Chill Acid Wash Tee">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="h6 text-uppercase mb-2">Acid Wash Logo Tee</h3>
+                            <p class="text-muted small">Áo phông màu xám rêu acid wash với logo Z-CHILL in phong cách bụi bặm retro.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Cyber/Techwear Black Tee -->
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="img-container">
+                            <img src="assets/images/products/zchill_cyber_tee.png" alt="Z-Chill Cyber Tee">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="h6 text-uppercase mb-2">Cyber Techwear Tee</h3>
+                            <p class="text-muted small">Áo phông đen oversized, in chữ Z-CHILL STUDIO phản quang phong cách Cyberpunk.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Minimalist Sand Tee -->
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="img-container">
+                            <img src="assets/images/products/zchill_sand_tee.png" alt="Z-Chill Sand Tee">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="h6 text-uppercase mb-2">Beige Minimalist Tee</h3>
+                            <p class="text-muted small">Áo phông màu cát/beige cao cấp thêu logo Z-CHILL tối giản giữa ngực.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BST Sản Phẩm Chia Theo Màu (5 Mẫu - Mỗi mẫu nhiều màu) -->
+        <section class="mb-5">
+            <h2 class="h4 text-uppercase border-bottom border-secondary pb-3 mb-4" style="color: var(--accent-color);">
+                2. BST Sản Phẩm Đa Màu Sắc (Colorways)
+            </h2>
+            
+            <!-- Mẫu 1: Oversized Tee -->
+            <div class="mb-5">
+                <h3 class="h5 text-uppercase mb-3 text-white-50">Mẫu #1: Oversized Tee</h3>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <div class="img-container">
+                                <img src="assets/images/products/design1_charcoal.png" alt="Charcoal Tee">
+                            </div>
+                            <div class="p-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge-color badge-acid"></span>
+                                    <span class="small text-muted">Charcoal Acid Wash</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <div class="img-container">
+                                <img src="assets/images/products/design1_cream.png" alt="Cream Tee">
+                            </div>
+                            <div class="p-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge-color badge-cream"></span>
+                                    <span class="small text-muted">Cream White</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mẫu 2: Heavyweight Hoodie -->
+            <div class="mb-5">
+                <h3 class="h5 text-uppercase mb-3 text-white-50">Mẫu #2: Heavyweight Hoodie</h3>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <div class="img-container">
+                                <img src="assets/images/products/design2_black.png" alt="Black Hoodie">
+                            </div>
+                            <div class="p-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge-color badge-black"></span>
+                                    <span class="small text-muted">Core Black</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <div class="img-container">
+                                <img src="assets/images/products/design2_sage.png" alt="Sage Green Hoodie">
+                            </div>
+                            <div class="p-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge-color badge-sage"></span>
+                                    <span class="small text-muted">Sage Green</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mẫu 3: Utility Cargo Pants -->
+            <div class="mb-5">
+                <h3 class="h5 text-uppercase mb-3 text-white-50">Mẫu #3: Utility Cargo Pants</h3>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <div class="img-container">
+                                <img src="assets/images/products/design3_olive.png" alt="Olive Cargo">
+                            </div>
+                            <div class="p-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge-color badge-olive"></span>
+                                    <span class="small text-muted">Olive Green</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lưu ý giới hạn API -->
+        <div class="p-4 notice-box mb-4">
+            <h4 class="h6 text-uppercase fw-bold mb-2">Thông tin về ảnh sản phẩm:</h4>
+            <p class="mb-0 small">Do giới hạn lượt tạo ảnh bằng trí tuệ nhân tạo (API Quota Limit), tôi đã tạo sẵn 8 bức ảnh thiết kế độc đáo ở trên (gồm 3 mẫu in logo Z-Chill đặc trưng và 5 mẫu chia màu áo/quần). Các bức ảnh này đã được đồng bộ vào thư mục sản phẩm của dự án trên máy của bạn và sẵn sàng để sử dụng.</p>
+        </div>
+    </main>
+
+</body>
+</html>
